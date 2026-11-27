@@ -5,6 +5,13 @@ Aplikasi mobile **Toko Kita** adalah **frontend Flutter** untuk manajemen data p
 Seluruh proses autentikasi dan pengelolaan data produk di aplikasi ini tidak mengakses database secara langsung, melainkan berkomunikasi dengan server backend melalui HTTP request menggunakan package `http` dan autentikasi berbasis **Bearer Token**.
 
 ---
+## Tampilan 
+<img width="720" height="1600" alt="WhatsApp Image 2026-11-28 at 00 52 27 (3)" src="https://github.com/user-attachments/assets/5f1f7fe6-26ac-45fd-b9f2-6e83273f6327" />
+<img width="720" height="1600" alt="WhatsApp Image 2026-11-28 at 00 52 28" src="https://github.com/user-attachments/assets/7116511e-0298-487c-ad0a-2d1a4be88f67" />
+<img width="720" height="1600" alt="WhatsApp Image 2026-11-28 at 00 52 27" src="https://github.com/user-attachments/assets/98c5cf29-7775-4dbc-9921-cbe0d6551468" />
+<img width="720" height="1600" alt="WhatsApp Image 2026-11-28 at 00 52 27 (1)" src="https://github.com/user-attachments/assets/a05cc3f4-beeb-4b19-aa0a-ee000273c8e5" />
+<img width="720" height="1600" alt="WhatsApp Image 2026-11-28 at 00 52 27 (2)" src="https://github.com/user-attachments/assets/6bdabff4-523b-42d7-866d-710aac43ba42" />
+
 
 ## Fitur Utama
 
