@@ -1,6 +1,6 @@
 class ApiUrl {
-  // Android Emulator mengakses localhost komputer melalui 10.0.2.2.
-  static const String baseUrl = 'http://10.0.2.2:8081';
+  // Menggunakan localhost:8082 dengan `adb reverse tcp:8082 tcp:8082` untuk HP fisik.
+  static const String baseUrl = 'http://localhost:8082';
 
   static const String registrasi = '$baseUrl/registrasi';
   static const String login = '$baseUrl/login';

@@ -1,17 +1,125 @@
-# tokokita
+# Toko Kita (Flutter Frontend)
 
-A new Flutter project.
+Aplikasi mobile **Toko Kita** adalah **frontend Flutter** untuk manajemen data produk yang terhubung ke **backend CodeIgniter** melalui **REST API** (HTTP + JSON).
 
-## Getting Started
+Seluruh proses autentikasi dan pengelolaan data produk di aplikasi ini tidak mengakses database secara langsung, melainkan berkomunikasi dengan server backend melalui HTTP request menggunakan package `http` dan autentikasi berbasis **Bearer Token**.
 
-This project is a starting point for a Flutter application.
+---
 
-A few resources to get you started if this is your first Flutter project:
+## Fitur Utama
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **Autentikasi Pengguna**
+  - Registrasi akun baru (`POST /registrasi`)
+  - Login & penyimpanan sesi lokal (`token` dan `userID` via `shared_preferences`)
+  - Logout & hapus sesi lokal
+- **Manajemen Produk (CRUD)**
+  - Menampilkan daftar produk
+  - Melihat detail produk
+  - Menambah produk baru
+  - Mengubah data produk
+  - Menghapus produk
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+---
+
+## Arsitektur & Struktur Folder
+
+```text
+lib/
+├── main.dart                     # Entry point & pengecekan status login (token)
+├── bloc/                         # Pemanggil API & parsing response JSON
+│   ├── login_bloc.dart
+│   ├── logout_bloc.dart
+│   ├── produk_bloc.dart
+│   └── registrasi_bloc.dart
+├── helpers/                      # HTTP client, exception, URL API, & sesi user
+│   ├── api.dart                  # Wrapper GET, POST, PUT, DELETE + Bearer Token
+│   ├── api_exception.dart        # Penanganan HTTP error (400, 401/403, 404, 422, 500)
+│   ├── api_url.dart              # Konfigurasi baseUrl & daftar endpoint API
+│   └── user_info.dart            # Penyimpanan token & userID di SharedPreferences
+├── model/                        # Model data JSON
+│   ├── login.dart
+│   ├── produk.dart
+│   └── registrasi.dart
+├── ui/                           # Halaman antarmuka pengguna
+│   ├── login_page.dart
+│   ├── produk_detail.dart
+│   ├── produk_form.dart
+│   ├── produk_page.dart
+│   └── registrasi_page.dart
+└── widget/                       # Komponen dialog reusable
+    ├── success_dialog.dart
+    └── warning_dialog.dart
+```
+
+---
+
+## Koneksi Frontend ke Backend (REST API)
+
+Konfigurasi alamat server backend berada di `lib/helpers/api_url.dart`:
+
+```dart
+static const String baseUrl = 'http://localhost:8082';
+```
+
+Setiap request dikirim melalui `lib/helpers/api.dart` dengan header:
+- `Accept: application/json`
+- `Content-Type: application/json` (untuk `POST` dan `PUT`)
+- `Authorization: Bearer <token>` (otomatis ditambahkan jika token sudah tersimpan)
+
+### Daftar Endpoint yang Digunakan
+
+| Fitur | Method | Endpoint |
+| :--- | :--- | :--- |
+| Registrasi | `POST` | `/registrasi` |
+| Login | `POST` | `/login` |
+| List Produk | `GET` | `/produk` |
+| Detail Produk | `GET` | `/produk/{id}` |
+| Tambah Produk | `POST` | `/produk` |
+| Update Produk | `PUT` | `/produk/{id}` |
+| Hapus Produk | `DELETE` | `/produk/{id}` |
+
+---
+
+## Cara Menjalankan Project
+
+### 1. Prasyarat
+- Flutter SDK (`sdk: ^3.13.5`)
+- Backend API CodeIgniter sudah berjalan (misalnya di `http://127.0.0.1:8082`)
+
+### 2. Install Dependensi
+```powershell
+flutter pub get
+```
+
+### 3. Jalankan Backend CodeIgniter
+Di folder project backend CodeIgniter, jalankan server (contoh di port `8082` agar tidak bentrok dengan service lain):
+```powershell
+php spark serve --host 127.0.0.1 --port 8082
+```
+
+### 4. Sesuaikan Target Perangkat
+
+- **HP Fisik via Kabel USB (`adb reverse`) — konfigurasi default saat ini**
+  1. Pastikan `baseUrl` di `lib/helpers/api_url.dart` adalah `http://localhost:8082`.
+  2. Aktifkan port forwarding ADB:
+     ```powershell
+     adb reverse tcp:8082 tcp:8082
+     ```
+  3. Jalankan aplikasi:
+     ```powershell
+     flutter run
+     ```
+
+- **Android Emulator**
+  - Ubah `baseUrl` di `lib/helpers/api_url.dart` menjadi `http://10.0.2.2:<port_backend>`.
+
+- **HP Fisik via Wi-Fi (Tanpa Kabel USB)**
+  - Pastikan HP dan komputer berada di jaringan Wi-Fi yang sama, lalu ubah `baseUrl` di `lib/helpers/api_url.dart` ke IP LAN komputer, misalnya `http://<IP_KOMPUTER>:<port_backend>`.
+
+---
+
+## Dependensi Utama
+
+- `http: ^1.6.0` — Komunikasi HTTP dengan REST API backend
+- `shared_preferences: ^2.5.6` — Penyimpanan token autentikasi & `userID` secara lokal
+- `cupertino_icons: ^1.0.8` — Ikon bergaya iOS
